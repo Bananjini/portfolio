@@ -83,10 +83,23 @@ textarea {
   height: 70px;
 }
 
-.logo {
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: -0.03em;
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+}
+
+.brand-logo__mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-logo__accent {
+  transition: transform var(--ease);
+}
+
+.brand-logo:hover .brand-logo__accent {
+  transform: translate(1.2px, -1.2px);
 }
 
 .nav {
@@ -626,6 +639,53 @@ textarea {
   background: var(--accent);
 }
 
+.migration-banner {
+  margin-top: 20px;
+  padding: 24px 26px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.migration-banner__text {
+  max-width: 640px;
+}
+
+.migration-banner__text h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.migration-banner__text p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.migration-banner__meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.migration-banner__meta strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.migration-banner__meta span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
 /* Calculator */
 .calc-layout {
   display: grid;
@@ -653,8 +713,8 @@ textarea {
 
 .calc-tiers {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .tier-tile input {
@@ -663,11 +723,15 @@ textarea {
   pointer-events: none;
 }
 
+.tier-tile--wide {
+  grid-column: 1 / -1;
+}
+
 .tier-tile__body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px;
+  padding: 16px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--bg-tinted);
@@ -677,12 +741,19 @@ textarea {
 }
 
 .tier-tile__body strong {
-  font-size: 0.9rem;
+  font-size: 0.96rem;
 }
 
 .tier-tile__body span {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tier-tile__body small {
   font-size: 0.82rem;
   color: var(--ink-secondary);
+  line-height: 1.4;
 }
 
 .tier-tile input:checked + .tier-tile__body {
@@ -691,29 +762,24 @@ textarea {
   box-shadow: 0 0 0 1px var(--ink);
 }
 
-.calc-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.opt-row {
+.urgent-check {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 13px 14px;
-  border-radius: 12px;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
   border: 1px solid var(--border);
+  background: #fff;
   cursor: pointer;
-  transition: border-color var(--ease), background-color var(--ease);
+  transition: border-color var(--ease);
 }
 
-.opt-row:hover {
+.urgent-check:hover {
   border-color: var(--border-hover);
-  background: #fafafa;
 }
 
-.opt-row input {
+.urgent-check input {
   margin-top: 3px;
   width: 16px;
   height: 16px;
@@ -721,15 +787,19 @@ textarea {
   flex-shrink: 0;
 }
 
-.opt-row__text {
+.urgent-check span {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.9rem;
 }
 
-.opt-row__text small {
-  font-size: 0.8rem;
+.urgent-check strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.urgent-check small {
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -967,6 +1037,39 @@ textarea {
   border-color: var(--accent);
 }
 
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #a1a1aa;
+  cursor: pointer;
+}
+
+.consent-check input {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.consent-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #e4e4e7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.consent-link:hover {
+  color: #fff;
+}
+
 .form-status {
   margin: 12px 0 0;
   font-size: 0.88rem;
@@ -1165,7 +1268,6 @@ textarea {
   .steps-grid,
   .hero__facts,
   .calc-tiers,
-  .calc-options,
   .lead-form__row {
     grid-template-columns: 1fr;
   }

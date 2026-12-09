@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initWorks();
   initEstimate();
   initFaq();
+  initPrivacyDrawer();
   initBriefForm();
 });
 
@@ -250,7 +251,8 @@ function initWorks() {
 /* ---------- Calculator ---------- */
 function initEstimate() {
   const tierRadios = document.querySelectorAll('input[name="estTier"]');
-  const addonChecks = document.querySelectorAll('#estAddons input[type="checkbox"]');
+  const urgentToggle = document.getElementById("urgentToggle");
+  const urgentHint = document.getElementById("urgentHint");
   const totalEl = document.getElementById("estTotal");
   const daysEl = document.getElementById("estDays");
   const breakdownEl = document.getElementById("estBreakdown");
@@ -267,27 +269,23 @@ function initEstimate() {
     const tier = TIER_CONFIG[checked ? checked.value : "visitka"] || TIER_CONFIG.visitka;
 
     let price = tier.basePrice;
-    let days = tier.baseDays;
+    let daysLabel = tier.daysRange;
     const lines = [{ label: tier.label, price: tier.basePrice }];
     const extras = [];
 
-    addonChecks.forEach((box) => {
-      if (box.checked) {
-        const addP = Number(box.dataset.price || 0);
-        const addD = Number(box.dataset.days || 0);
-        const addL = box.dataset.label || box.value;
-        price += addP;
-        days += addD;
-        lines.push({ label: addL, price: addP });
-        extras.push(addL);
-      }
-    });
+    if (urgentHint) {
+      urgentHint.textContent = `+${formatRub(tier.urgentPrice)} (+30%) · быстрее`;
+    }
 
-    const minD = Math.max(2, days);
-    const maxD = minD + 2;
+    if (urgentToggle && urgentToggle.checked) {
+      price += tier.urgentPrice;
+      daysLabel = tier.urgentDaysRange;
+      lines.push({ label: "Срочный запуск в приоритете", price: tier.urgentPrice });
+      extras.push("срочный запуск в приоритете");
+    }
 
     totalEl.textContent = formatRub(price);
-    daysEl.textContent = `${minD}–${maxD} дней`;
+    daysEl.textContent = daysLabel;
 
     breakdownEl.innerHTML = lines
       .map(
@@ -302,12 +300,12 @@ function initEstimate() {
 
     currentSelectValue = tier.selectOption;
     currentNote =
-      `Расчёт: ${tier.label}, ориентир ${formatRub(price)} (${minD}–${maxD} дн.).` +
-      (extras.length ? ` Опции: ${extras.join(", ")}.` : "");
+      `Расчёт: ${tier.label}, ориентир ${formatRub(price)} (${daysLabel}).` +
+      (extras.length ? ` Дополнительно: ${extras.join(", ")}.` : "");
   };
 
   tierRadios.forEach((r) => r.addEventListener("change", recalc));
-  addonChecks.forEach((c) => c.addEventListener("change", recalc));
+  if (urgentToggle) urgentToggle.addEventListener("change", recalc);
 
   pickTierBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -361,11 +359,43 @@ function initFaq() {
   });
 }
 
+/* ---------- Privacy Policy Drawer ---------- */
+function initPrivacyDrawer() {
+  const openBtn = document.getElementById("openPrivacyBtn");
+  const drawer = document.getElementById("caseDrawer");
+  const drawerMeta = document.getElementById("drawerMeta");
+  const drawerBody = document.getElementById("drawerBody");
+  if (!openBtn || !drawer || !drawerMeta || !drawerBody) return;
+
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    drawerMeta.textContent = "Документ";
+    drawerBody.innerHTML = `
+      <h3 class="drawer__title" id="drawerTitle">Политика конфиденциальности</h3>
+      <div class="drawer__block">
+        <h4>1. Какие данные собираются</h4>
+        <p>Имя, указанный способ связи (телефон, мессенджер или электронная почта), выбранный формат сайта и описание задачи, которые вы добровольно отправляете через форму на сайте.</p>
+      </div>
+      <div class="drawer__block">
+        <h4>2. Цель обработки</h4>
+        <p>Данные используются исключительно для обратной связи, расчёта стоимости и обсуждения вашего проекта. Данные не передаются третьим лицам и не используются для рассылки рекламы без отдельного согласия.</p>
+      </div>
+      <div class="drawer__block">
+        <h4>3. Хранение и отзыв согласия</h4>
+        <p>Вы можете в любой момент запросить удаление своих контактных данных, написав по контактам, указанным на сайте.</p>
+      </div>
+    `;
+    drawer.removeAttribute("hidden");
+    document.body.style.overflow = "hidden";
+  });
+}
+
 /* ---------- Contact Form ---------- */
 function initBriefForm() {
   const form = document.getElementById("briefForm");
   const statusEl = document.getElementById("formStatus");
   const submitBtn = document.getElementById("submitBtn");
+  const consentCheck = document.getElementById("consentCheck");
   if (!form || !statusEl || !submitBtn) return;
 
   form.addEventListener("submit", async (e) => {
@@ -379,7 +409,13 @@ function initBriefForm() {
     statusEl.className = "form-status";
 
     if (name.length < 2 || contact.length < 3) {
-      statusEl.textContent = "Укажите имя и контакт для связи (Telegram или телефон).";
+      statusEl.textContent = "Укажите имя и удобный контакт для связи (телефон, мессенджер или почту).";
+      statusEl.classList.add("form-status--err");
+      return;
+    }
+
+    if (consentCheck && !consentCheck.checked) {
+      statusEl.textContent = "Подтвердите согласие на обработку персональных данных.";
       statusEl.classList.add("form-status--err");
       return;
     }
@@ -395,7 +431,7 @@ function initBriefForm() {
       statusEl.classList.add("form-status--ok");
       form.reset();
     } catch {
-      statusEl.textContent = "Не удалось отправить заявку. Напишите нам напрямую в Telegram.";
+      statusEl.textContent = "Не удалось отправить заявку. Попробуйте связаться с нами через контакты слева.";
       statusEl.classList.add("form-status--err");
     } finally {
       submitBtn.disabled = false;
