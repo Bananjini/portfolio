@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Разработка сайтов под ключ — от визитки за 15 000 ₽ до систем с бэкендом</title>
+  <meta name="description" content="Делаем сайты любой сложности: сайты-визитки от 15 000 ₽, лендинги, многостраничные каталоги и веб-сервисы с полноценным бэкендом." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo">koder.</a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#works">Проекты</a>
+        <a href="#services">Цены</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#process">Как работаем</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header__right">
+        <a href="#contact" class="btn btn--dark btn--sm">Обсудить проект</a>
+        <button class="burger" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileDrawer" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="#works">Проекты</a>
+        <a href="#services">Цены и форматы</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#process">Как работаем</a>
+        <a href="#faq">Частые вопросы</a>
+        <a href="#contact" class="btn btn--dark btn--full">Обсудить проект</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Делаем сайты любой сложности — от визитки за 15 000 ₽ до систем с бэкендом
+          </h1>
+          <p class="hero__subtitle">
+            Продумываем структуру, верстаем на чистом HTML/CSS/JS и разрабатываем серверную часть. Без тяжёлых конструкторов, шаблонов и затянутых сроков.
+          </p>
+          <div class="hero__actions">
+            <a href="#calculator" class="btn btn--dark btn--lg">Рассчитать стоимость</a>
+            <a href="#works" class="btn btn--soft btn--lg">Смотреть проекты</a>
+          </div>
+        </div>
+
+        <div class="hero__facts">
+          <div class="fact">
+            <div class="fact__val">от 15 000 ₽</div>
+            <div class="fact__label">запуск аккуратной визитки</div>
+          </div>
+          <div class="fact">
+            <div class="fact__val">от 3 дней</div>
+            <div class="fact__label">срок разработки</div>
+          </div>
+          <div class="fact">
+            <div class="fact__val">Чистый код</div>
+            <div class="fact__label">быстрая загрузка и SEO-база</div>
+          </div>
+          <div class="fact">
+            <div class="fact__val">100% ваши права</div>
+            <div class="fact__label">весь код и домен у вас</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section__top">
+          <div>
+            <h2 class="section__title">Избранные проекты</h2>
+            <p class="section__sub">От компактных сайтов для локального бизнеса до личных кабинетов с базой данных.</p>
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Фильтр проектов">
+            <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">Все</button>
+            <button class="filter-pill" type="button" data-filter="simple" role="tab" aria-selected="false">Визитки и лендинги</button>
+            <button class="filter-pill" type="button" data-filter="multi" role="tab" aria-selected="false">Многостраничные</button>
+            <button class="filter-pill" type="button" data-filter="backend" role="tab" aria-selected="false">С бэкендом</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <!-- Rendered cleanly by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Pricing -->
+    <section class="section section--tinted" id="services">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Форматы и цены</h2>
+          <p class="section__sub">
+            Подбираем решение под текущую задачу. Если достаточно визитки за 15 000 ₽ — честно скажем об этом и не будем навязывать лишний функционал.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-card__head">
+              <span class="price-card__name">Сайт-визитка</span>
+              <span class="price-card__time">3–5 дней</span>
+            </div>
+            <div class="price-card__cost">от 15 000 ₽</div>
+            <p class="price-card__desc">
+              Компактный сайт для мастера, эксперта или локальной компании под карты и соцсети.
+            </p>
+            <ul class="price-card__list">
+              <li>1–3 экрана с полным адаптивом</li>
+              <li>Услуги, прайс, схема проезда</li>
+              <li>Форма заявки в Telegram или на почту</li>
+              <li>Помощь с доменом и хостингом</li>
+            </ul>
+            <button type="button" class="btn btn--outline btn--full pick-tier" data-tier="visitka">Выбрать</button>
+          </article>
+
+          <article class="price-card price-card--highlight">
+            <div class="price-card__head">
+              <span class="price-card__name">Лендинг под рекламу</span>
+              <span class="price-card__time">5–8 дней</span>
+            </div>
+            <div class="price-card__cost">от 25 000 ₽</div>
+            <p class="price-card__desc">
+              Посадочная страница под Яндекс Директ, Авито или Telegram с фокусом на заявки.
+            </p>
+            <ul class="price-card__list">
+              <li>Продуманная структура и оффер</li>
+              <li>Калькулятор, квиз или формы захвата</li>
+              <li>Подключение Яндекс.Метрики и целей</li>
+              <li>Быстрая загрузка на мобильном интернете</li>
+            </ul>
+            <button type="button" class="btn btn--dark btn--full pick-tier" data-tier="landing">Выбрать</button>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card__head">
+              <span class="price-card__name">Многостраничный сайт</span>
+              <span class="price-card__time">10–16 дней</span>
+            </div>
+            <div class="price-card__cost">от 45 000 ₽</div>
+            <p class="price-card__desc">
+              Корпоративный сайт, каталог услуг или портфолио с базой под органическое SEO.
+            </p>
+            <ul class="price-card__list">
+              <li>Отдельные страницы под услуги и кейсы</li>
+              <li>Фильтрация и поиск по каталогу</li>
+              <li>Админка для правки текстов и цен</li>
+              <li>Техническая SEO-разметка</li>
+            </ul>
+            <button type="button" class="btn btn--outline btn--full pick-tier" data-tier="multipage">Выбрать</button>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card__head">
+              <span class="price-card__name">Сайт с бэкендом</span>
+              <span class="price-card__time">от 14 дней</span>
+            </div>
+            <div class="price-card__cost">от 80 000 ₽</div>
+            <p class="price-card__desc">
+              Сложные веб-сервисы: личные кабинеты, базы данных, оплаты и интеграции с CRM.
+            </p>
+            <ul class="price-card__list">
+              <li>Серверная часть на Node.js / Python / PHP</li>
+              <li>База данных, авторизация и роли</li>
+              <li>Онлайн-оплата, API, Telegram-боты</li>
+              <li>Настройка VPS, SSL и бэкапов</li>
+            </ul>
+            <button type="button" class="btn btn--outline btn--full pick-tier" data-tier="backend">Выбрать</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Рассчитайте примерный бюджет</h2>
+          <p class="section__sub">Выберите формат и нужные опции — сразу увидите ориентировочную цену и сроки.</p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <div class="calc-block">
+              <h3 class="calc-block__title">Тип проекта</h3>
+              <div class="calc-tiers">
+                <label class="tier-tile">
+                  <input type="radio" name="estTier" value="visitka" checked />
+                  <span class="tier-tile__body">
+                    <strong>Сайт-визитка</strong>
+                    <span>от 15 000 ₽</span>
+                  </span>
+                </label>
+
+                <label class="tier-tile">
+                  <input type="radio" name="estTier" value="landing" />
+                  <span class="tier-tile__body">
+                    <strong>Лендинг</strong>
+                    <span>от 25 000 ₽</span>
+                  </span>
+                </label>
+
+                <label class="tier-tile">
+                  <input type="radio" name="estTier" value="multipage" />
+                  <span class="tier-tile__body">
+                    <strong>Многостраничник</strong>
+                    <span>от 45 000 ₽</span>
+                  </span>
+                </label>
+
+                <label class="tier-tile">
+                  <input type="radio" name="estTier" value="backend" />
+                  <span class="tier-tile__body">
+                    <strong>С бэкендом</strong>
+                    <span>от 80 000 ₽</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <h3 class="calc-block__title">Дополнительные задачи</h3>
+              <div class="calc-options" id="estAddons">
+                <label class="opt-row">
+                  <input type="checkbox" value="design" data-price="7000" data-days="2" data-label="Дизайн в Figma с нуля" />
+                  <span class="opt-row__text">
+                    <span>Индивидуальный дизайн в Figma</span>
+                    <small>+7 000 ₽ · +2 дня</small>
+                  </span>
+                </label>
+
+                <label class="opt-row">
+                  <input type="checkbox" value="telegram" data-price="3000" data-days="1" data-label="Заявки в Telegram и Метрика" checked />
+                  <span class="opt-row__text">
+                    <span>Заявки в Telegram и Яндекс.Метрика</span>
+                    <small>+3 000 ₽ · +1 день</small>
+                  </span>
+                </label>
+
+                <label class="opt-row">
+                  <input type="checkbox" value="cms" data-price="10000" data-days="3" data-label="Админ-панель (CMS)" />
+                  <span class="opt-row__text">
+                    <span>Админ-панель для редактирования контента</span>
+                    <small>+10 000 ₽ · +3 дня</small>
+                  </span>
+                </label>
+
+                <label class="opt-row">
+                  <input type="checkbox" value="payments" data-price="12000" data-days="3" data-label="Онлайн-оплата и CRM" />
+                  <span class="opt-row__text">
+                    <span>Приём оплат (ЮKassa) или интеграция с CRM</span>
+                    <small>+12 000 ₽ · +3 дня</small>
+                  </span>
+                </label>
+
+                <label class="opt-row">
+                  <input type="checkbox" value="seo" data-price="5000" data-days="1" data-label="Расширенная SEO-база" />
+                  <span class="opt-row__text">
+                    <span>Расширенная SEO-подготовка и микроразметка</span>
+                    <small>+5 000 ₽ · +1 день</small>
+                  </span>
+                </label>
+
+                <label class="opt-row">
+                  <input type="checkbox" value="urgent" data-price="8000" data-days="-2" data-label="Ускоренный запуск" />
+                  <span class="opt-row__text">
+                    <span>Срочный запуск в приоритете</span>
+                    <small>+8 000 ₽ · быстрее</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary">
+            <div class="calc-summary__eyebrow">Предварительная оценка</div>
+            <div class="calc-summary__total" id="estTotal">18 000 ₽</div>
+            <div class="calc-summary__days">Ориентировочный срок: <strong id="estDays">4–6 дней</strong></div>
+
+            <div class="calc-summary__list" id="estBreakdown"></div>
+
+            <button type="button" class="btn btn--dark btn--lg btn--full" id="transferEstimate">
+              Обсудить с этим расчётом
+            </button>
+            <p class="calc-summary__note">Оплата 50% на старте и 50% после приёмки готового сайта.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section section--tinted" id="process">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Как строится работа</h2>
+          <p class="section__sub">Понятные этапы, живая тестовая ссылка по ходу разработки и никаких скрытых доплат.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-card__num">1</span>
+            <h3>Разбор задачи</h3>
+            <p>Созваниваемся или списываемся в Telegram. Уточняем цели сайта и фиксируем финальную смету.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">2</span>
+            <h3>Структура и макет</h3>
+            <p>Продумываем логику экранов или архитектуру базы данных, чтобы посетителю было легко оставить заявку.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">3</span>
+            <h3>Вёрстка и бэкенд</h3>
+            <p>Пишем чистый HTML/CSS/JS, подключаем серверную логику, формы, CRM или оплату. Даём тестовую ссылку.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">4</span>
+            <h3>Запуск и передача</h3>
+            <p>Переносим проект на ваш домен и хостинг, настраиваем HTTPS, передаём все доступы и исходники.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <h2 class="section__title">Частые вопросы</h2>
+        </div>
+
+        <div class="faq-list" id="faqAccordion">
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>Что входит в сайт-визитку за 15 000 ₽?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" hidden>
+              <p>Аккуратный адаптивный сайт (обычно 3–5 блоков: первый экран, услуги/прайс, о компании, контакты и карта), форма обратной связи с отправкой в Telegram или на почту и перенос на ваш хостинг.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>Зачем делать сайт на коде, если есть конструкторы вроде Tilda?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" hidden>
+              <p>Сайт на чистом HTML/CSS/JS быстрее открывается на мобильном интернете, лучше проходит проверки скорости, не привязывает к ежемесячной подписке платформы и легко расширяется до сложного бэкенда, когда бизнес вырастет.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>Если нет готового дизайна и текстов — поможете?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" hidden>
+              <p>Да. Вы описываете услуги своими словами и присылаете пару сайтов-референсов, которые нравятся. Мы сами структурируем тексты, подберём визуал и сверстаем макет.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>Смогу ли я потом сам менять цены и текст на сайте?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" hidden>
+              <p>Если на сайте нужно регулярно обновлять каталог или статьи — подключим удобную админ-панель. Для небольшой визитки мелкие правки в первый месяц после запуска мы вносим бесплатно.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>Как проходит оплата?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" hidden>
+              <p>Работаем по этапам: 50% предоплата перед началом и 50% после того, как вы проверите готовый сайт на тестовом домене. Крупные проекты с бэкендом делим на 3–4 этапа.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA Box -->
+    <section class="section section--bottom" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-box__info">
+            <h2 class="cta-box__title">Расскажите о вашем проекте</h2>
+            <p class="cta-box__desc">
+              Даже если нет готового ТЗ — напишите своими словами, чем занимаетесь и какой сайт нужен. Подскажем оптимальный вариант и назовём точную стоимость.
+            </p>
+
+            <div class="contact-links">
+              <!-- Замените ссылки на свои реальные контакты -->
+              <a href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                Telegram: @your_telegram
+              </a>
+              <a href="mailto:hello@koder.ru" class="contact-pill">
+                hello@koder.ru
+              </a>
+              <a href="tel:+79990000000" class="contact-pill">
+                +7 (999) 000-00-00
+              </a>
+            </div>
+          </div>
+
+          <form class="lead-form" id="briefForm" novalidate>
+            <div class="lead-form__row">
+              <div class="input-group">
+                <label for="clientName">Ваше имя *</label>
+                <input type="text" id="clientName" name="name" placeholder="Дмитрий" required />
+              </div>
+
+              <div class="input-group">
+                <label for="clientContact">Telegram или телефон *</label>
+                <input type="text" id="clientContact" name="contact" placeholder="@username или +7..." required />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="projectType">Формат сайта</label>
+              <select id="projectType" name="projectType">
+                <option value="Сайт-визитка (от 15 000 ₽)">Сайт-визитка (от 15 000 ₽)</option>
+                <option value="Лендинг под рекламу (от 25 000 ₽)">Лендинг под рекламу (от 25 000 ₽)</option>
+                <option value="Многостраничный сайт (от 45 000 ₽)">Многостраничный сайт (от 45 000 ₽)</option>
+                <option value="Сайт с бэкендом (от 80 000 ₽)">Сайт с бэкендом (от 80 000 ₽)</option>
+                <option value="Нужна консультация">Нужна консультация</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="projectDetails">Коротко о задаче</label>
+              <textarea id="projectDetails" name="details" rows="3" placeholder="Сфера бизнеса, ссылки на примеры или пожелания по срокам..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg btn--full" id="submitBtn">
+              Отправить заявку
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="logo">koder.</span>
+        <span class="footer__muted">Сайты от визитки до систем с бэкендом</span>
+      </div>
+      <div class="footer__links">
+        <a href="#works">Проекты</a>
+        <a href="#services">Цены</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#contact">Контакты</a>
+      </div>
+      <div class="footer__copy">© <span id="currentYear">2026</span></div>
+    </div>
+  </footer>
+
+  <!-- Case Detail Drawer -->
+  <div class="drawer" id="caseDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer__backdrop" data-close-drawer></div>
+    <aside class="drawer__panel">
+      <div class="drawer__top">
+        <span class="drawer__tag" id="drawerMeta">Проект</span>
+        <button class="drawer__close" type="button" data-close-drawer aria-label="Закрыть">✕</button>
+      </div>
+      <div id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
