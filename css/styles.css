@@ -94,14 +94,6 @@ textarea {
   flex-shrink: 0;
 }
 
-.brand-logo__accent {
-  transition: transform var(--ease);
-}
-
-.brand-logo:hover .brand-logo__accent {
-  transform: translate(1.2px, -1.2px);
-}
-
 .nav {
   display: flex;
   align-items: center;
@@ -169,6 +161,8 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 12px 24px;
+  font-size: 0.95rem;
   font-weight: 500;
   border-radius: 10px;
   border: 1px solid transparent;
@@ -499,6 +493,10 @@ textarea {
   gap: 24px;
 }
 
+.migration-banner__meta .btn {
+  min-width: 152px;
+}
+
 .migration-banner__meta strong {
   display: block;
   font-size: 1.35rem;
@@ -514,22 +512,14 @@ textarea {
 .pricing-footer {
   margin-top: 20px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-}
-
-.pricing-note {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--ink-muted);
+  justify-content: flex-end;
 }
 
 .pricing-help-btn {
   background: transparent;
   border: 0;
   padding: 0;
+  text-align: left;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--accent);
@@ -1097,7 +1087,7 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .price-card__desc {
-    min-height: 64px;
+    min-height: 44px;
   }
   .guarantees-strip {
     grid-template-columns: 1fr;
@@ -1209,6 +1199,18 @@ textarea {
   .faq-btn,
   .format-picker-btn {
     min-height: 44px;
+  }
+  .migration-banner__meta {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .migration-banner__meta .btn {
+    min-width: 0;
+    flex: 1 1 130px;
+  }
+  .speed-toggle__btn {
+    white-space: normal;
+    line-height: 1.25;
   }
   .contact-links {
     flex-direction: column;

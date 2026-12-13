@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   initYear();
+  initScrollTopLinks();
   initMobileMenu();
   initPricing();
   initFaq();
@@ -24,6 +25,15 @@ function escapeHtml(value) {
 function initYear() {
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+
+function initScrollTopLinks() {
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 }
 
 /* ---------- Mobile Menu ---------- */
@@ -100,6 +110,7 @@ function initFormatModal() {
     modal.removeAttribute("hidden");
     openBtn.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
+    modal.querySelector(".format-modal__close")?.focus();
   };
 
   const closeModal = () => {
@@ -140,13 +151,29 @@ function initPricing() {
   const speedButtons = speedToggle ? speedToggle.querySelectorAll("[data-speed]") : [];
   const tierCards = document.querySelectorAll("[data-tier-card]");
   const pickButtons = document.querySelectorAll(".pick-tier");
+  const detailsEl = document.getElementById("projectDetails");
 
   if (typeof TIER_CONFIG === "undefined" || !tierCards.length) return;
 
   let isUrgent = false;
   let selectedTier = "visitka";
+  let hasUserChosenTier = false;
 
-  const applyTierToForm = (tierKey) => {
+  if (detailsEl) {
+    detailsEl.addEventListener("input", () => {
+      detailsEl.dataset.autofilled = "false";
+    });
+  }
+
+  const setAutoDetails = (text) => {
+    if (!detailsEl) return;
+    if (!detailsEl.value.trim() || detailsEl.dataset.autofilled === "true") {
+      detailsEl.value = text;
+      detailsEl.dataset.autofilled = "true";
+    }
+  };
+
+  const applyTierToForm = (tierKey, { fillDetails = true } = {}) => {
     const tier = TIER_CONFIG[tierKey];
     if (!tier) return;
 
@@ -158,13 +185,12 @@ function initPricing() {
       syncFormatSelection(tier.selectOption);
     }
 
-    const detailsEl = document.getElementById("projectDetails");
-    if (detailsEl) {
-      detailsEl.value = `Выбран формат: ${tier.label} (от ${formatRub(finalPrice)}, ${speedLabel}, ${finalTime}).`;
+    if (fillDetails) {
+      setAutoDetails(`Выбран формат: ${tier.label} (от ${formatRub(finalPrice)}, ${speedLabel}, ${finalTime}).`);
     }
   };
 
-  const setSelectedTier = (tierKey) => {
+  const setSelectedTier = (tierKey, options = { fillDetails: true }) => {
     if (!TIER_CONFIG[tierKey]) return;
     selectedTier = tierKey;
 
@@ -179,7 +205,7 @@ function initPricing() {
       }
     });
 
-    applyTierToForm(tierKey);
+    applyTierToForm(tierKey, options);
   };
 
   const renderPrices = () => {
@@ -207,20 +233,22 @@ function initPricing() {
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       renderPrices();
-      applyTierToForm(selectedTier);
+      applyTierToForm(selectedTier, { fillDetails: hasUserChosenTier });
     });
   });
 
   tierCards.forEach((card) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest(".pick-tier")) return;
-      setSelectedTier(card.dataset.tierCard);
+      hasUserChosenTier = true;
+      setSelectedTier(card.dataset.tierCard, { fillDetails: true });
     });
   });
 
   pickButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      setSelectedTier(btn.dataset.tier);
+      hasUserChosenTier = true;
+      setSelectedTier(btn.dataset.tier, { fillDetails: true });
       const contactEl = document.getElementById("contact");
       if (contactEl) {
         contactEl.scrollIntoView({ behavior: "smooth" });
@@ -235,10 +263,7 @@ function initPricing() {
       if (typeof syncFormatSelection === "function") {
         syncFormatSelection("Нужна консультация");
       }
-      const detailsEl = document.getElementById("projectDetails");
-      if (detailsEl && !detailsEl.value.trim()) {
-        detailsEl.value = "Нужна помощь с выбором формата сайта под нашу задачу.";
-      }
+      setAutoDetails("Нужна помощь с выбором формата сайта под нашу задачу.");
       const contactEl = document.getElementById("contact");
       if (contactEl) {
         contactEl.scrollIntoView({ behavior: "smooth" });
@@ -248,7 +273,7 @@ function initPricing() {
   }
 
   renderPrices();
-  setSelectedTier(selectedTier);
+  setSelectedTier(selectedTier, { fillDetails: false });
 }
 
 /* ---------- FAQ ---------- */
@@ -302,6 +327,7 @@ function initPrivacyDrawer() {
     `;
     drawer.removeAttribute("hidden");
     document.body.style.overflow = "hidden";
+    drawer.querySelector(".drawer__close")?.focus();
   };
 
   const closeDrawer = () => {

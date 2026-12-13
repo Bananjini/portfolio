@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Разработка сайтов любой сложности — от лендинга до сложных систем</title>
-  <meta name="description" content="Разрабатываем сайты любой сложности: от базовых промо-сайтов и лендингов до корпоративных каталогов и сложных веб-сервисов." />
+  <meta name="description" content="Разрабатываем сайты любой сложности: от базовых промо-сайтов и лендингов до корпоративных каталогов и онлайн-сервисов." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Разработка сайтов любой сложности — от лендинга до сложных систем" />
+  <meta property="og:description" content="Пишем сайты с нуля — без конструкторов и готовых шаблонов. От базового промо-сайта до онлайн-сервисов и платформ." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,9 +17,9 @@
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body id="top">
   <!-- Header -->
-  <header class="header" id="top">
+  <header class="header">
     <div class="container header__inner">
       <a href="#top" class="brand-logo" aria-label="На главную">
         <svg class="brand-logo__mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -61,11 +64,11 @@
             Разрабатываем сайты любой сложности — от&nbsp;лендинга до&nbsp;сложных&nbsp;систем
           </h1>
           <p class="hero__subtitle">
-            Берём на себя внешний вид, логику работы, приём заявок и интеграции с вашими сервисами. Пишем сайты с нуля — без конструкторов и готовых шаблонов.
+            Пишем сайты с нуля — без конструкторов и готовых шаблонов. Берём на себя внешний вид, логику работы, приём заявок и интеграции с вашими сервисами.
           </p>
           <div class="hero__actions">
             <a href="#services" class="btn btn--dark btn--lg">Форматы и цены</a>
-            <a href="#contact" class="btn btn--soft btn--lg">Обсудить задачу</a>
+            <a href="#contact" class="btn btn--soft btn--lg">Обсудить проект</a>
           </div>
         </div>
 
@@ -97,7 +100,7 @@
           <div class="section__head section__head--compact">
             <h2 class="section__title">Форматы и цены</h2>
             <p class="section__sub">
-              Подбираем решение под текущую задачу. Если достаточно базового промо-сайта за 15 000 ₽ — честно скажем об этом и не будем навязывать лишний функционал.
+              Подбираем формат под задачи вашего бизнеса — итоговый бюджет зависит от объёма и функций проекта.
             </p>
           </div>
 
@@ -168,16 +171,16 @@
 
           <article class="price-card" data-tier-card="backend">
             <div class="price-card__head">
-              <span class="price-card__name">Веб-сервис / Кабинет</span>
+              <span class="price-card__name">Онлайн-сервис / Платформа</span>
               <span class="price-card__time" data-tier-time>от 14 дней</span>
             </div>
             <div class="price-card__cost" data-tier-price>от 80 000 ₽</div>
             <p class="price-card__desc">
-              Платформы с личными кабинетами, онлайн-записью, оплатой и связкой с учётом клиентов.
+              Сложные проекты: системы бронирования, клиентские порталы и сервисы под заказ.
             </p>
             <ul class="price-card__list">
-              <li>Личные кабинеты, авторизация и роли</li>
-              <li>Базы данных и сложная бизнес-логика</li>
+              <li>Онлайн-запись, расписание и сложные расчёты</li>
+              <li>Роли пользователей и разграничение доступа</li>
               <li>Онлайн-оплата, интеграция с сервисами и боты</li>
               <li>Настройка сервера, безопасности и резервных копий</li>
             </ul>
@@ -202,9 +205,6 @@
         </div>
 
         <div class="pricing-footer">
-          <p class="pricing-note">
-            Точную стоимость и сроки фиксируем до старта · оплата 50% перед началом и 50% после приёмки.
-          </p>
           <button type="button" class="pricing-help-btn" id="needAdviceBtn">
             Не уверены, что подойдёт? Поможем выбрать →
           </button>
@@ -313,17 +313,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-body" hidden>
-              <p>Вы оплачиваете только домен и хостинг напрямую провайдеру. Для большинства сайтов без сложного серверного функционала размещение может быть бесплатным или обходиться около 1 500–3 000 ₽ в год вместе с доменом. Обязательных ежемесячных платежей в нашу сторону нет.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
-              <span>Как проходит оплата?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-body" hidden>
-              <p>Работаем по этапам: 50% предоплата перед началом и 50% после того, как вы проверите готовый сайт по тестовой ссылке. Крупные веб-сервисы и сложные системы делим на 3–4 этапа.</p>
+              <p>Вы оплачиваете только домен и хостинг напрямую провайдеру. Для большинства сайтов без сложного серверного функционала размещение может быть бесплатным или обходиться около 1 500–7 000 ₽ в год вместе с доменом. Обязательных ежемесячных платежей в нашу сторону нет.</p>
             </div>
           </div>
         </div>
