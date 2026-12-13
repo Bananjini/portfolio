@@ -380,13 +380,11 @@ textarea {
   transition: border-color var(--ease), box-shadow var(--ease);
 }
 
-.price-card:hover,
-.migration-banner:hover {
+.price-card:hover {
   border-color: var(--border-hover);
 }
 
-.price-card.is-selected,
-.migration-banner.is-selected {
+.price-card.is-selected {
   border-color: var(--ink);
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.1);
 }
@@ -456,57 +454,28 @@ textarea {
   background: var(--accent);
 }
 
-.migration-banner {
-  margin-top: 20px;
-  padding: 24px 26px;
-  border-radius: 16px;
-  background: #fff;
-  border: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
+.price-card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 236px;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  cursor: pointer;
-  transition: border-color var(--ease), box-shadow var(--ease);
+  gap: 28px;
 }
 
-.migration-banner__text {
-  max-width: 640px;
+.price-card--wide .price-card__head {
+  min-height: auto;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-bottom: 8px;
 }
 
-.migration-banner__text h3 {
-  margin: 0 0 6px;
-  font-size: 1.1rem;
-  font-weight: 600;
+.price-card--wide .price-card__desc {
+  min-height: auto;
+  margin-bottom: 0;
 }
 
-.migration-banner__text p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--ink-secondary);
-}
-
-.migration-banner__meta {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.migration-banner__meta .btn {
-  min-width: 152px;
-}
-
-.migration-banner__meta strong {
-  display: block;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.migration-banner__meta span {
-  font-size: 0.82rem;
-  color: var(--ink-muted);
+.price-card--wide .price-card__list {
+  margin-bottom: 0;
 }
 
 .pricing-footer {
@@ -1089,6 +1058,14 @@ textarea {
   .price-card__desc {
     min-height: 44px;
   }
+  .price-card--wide {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 20px 28px;
+  }
+  .price-card--wide .pick-tier {
+    grid-column: 1 / -1;
+  }
   .guarantees-strip {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1132,13 +1109,21 @@ textarea {
     padding: 22px 20px;
     gap: 18px;
   }
-  .migration-banner {
-    padding: 20px;
-    gap: 18px;
+  .price-card--wide {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
-  .migration-banner__meta {
-    width: 100%;
+  .price-card--wide .price-card__head {
     justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .price-card--wide .price-card__desc {
+    margin-bottom: 18px;
+  }
+  .price-card--wide .price-card__list {
+    margin-bottom: 24px;
   }
   .pricing-footer {
     flex-direction: column;
@@ -1199,14 +1184,6 @@ textarea {
   .faq-btn,
   .format-picker-btn {
     min-height: 44px;
-  }
-  .migration-banner__meta {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .migration-banner__meta .btn {
-    min-width: 0;
-    flex: 1 1 130px;
   }
   .speed-toggle__btn {
     white-space: normal;
