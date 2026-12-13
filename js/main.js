@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   initYear();
   initMobileMenu();
-  initWorks();
-  initEstimate();
+  initPricing();
   initFaq();
+  initFormatModal();
   initPrivacyDrawer();
   initBriefForm();
 });
@@ -51,282 +51,195 @@ function initMobileMenu() {
   });
 }
 
-/* ---------- Miniature Site Shot Builder ---------- */
-function renderMiniShot(item) {
-  const miniClass = item.darkMini ? "mini-site mini-site--dark" : "mini-site";
-  const btnClass = item.miniBtnBlue ? "mini-btn mini-btn--blue" : "mini-btn";
+/* ---------- Format Picker Modal ---------- */
+let syncFormatSelection = null;
 
-  let bodyMarkup = "";
-  if (item.miniType === "widgets" && Array.isArray(item.miniWidgets)) {
-    bodyMarkup = `
-      <div class="mini-hero">
-        <div>
-          <div class="mini-h">${escapeHtml(item.miniHeading)}</div>
-          <div class="mini-p">${escapeHtml(item.miniSub)}</div>
-          <span class="${btnClass}">${escapeHtml(item.miniBtn)}</span>
-        </div>
-        <div class="mini-card-stack">
-          ${item.miniWidgets
-            .map(
-              ([left, right]) => `
-            <div class="mini-widget">
-              <strong>${escapeHtml(left)}</strong>
-              <span>${escapeHtml(right)}</span>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-    `;
-  } else if (Array.isArray(item.miniBoxes)) {
-    bodyMarkup = `
-      <div class="mini-hero mini-hero--single">
-        <div>
-          <div class="mini-h">${escapeHtml(item.miniHeading)}</div>
-          <div class="mini-p">${escapeHtml(item.miniSub)}</div>
-          <div class="mini-grid-3">
-            ${item.miniBoxes
-              .map(
-                ([title, sub]) => `
-              <div class="mini-box">
-                <strong>${escapeHtml(title)}</strong>
-                <span>${escapeHtml(sub)}</span>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        </div>
-      </div>
-    `;
-  }
+function initFormatModal() {
+  const openBtn = document.getElementById("openFormatModalBtn");
+  const hiddenInput = document.getElementById("projectType");
+  const labelEl = document.getElementById("projectTypeLabel");
+  const modal = document.getElementById("formatModal");
+  const listEl = document.getElementById("formatModalList");
 
-  return `
-    <div class="work-shot ${escapeHtml(item.shotBg)}" aria-hidden="true">
-      <div class="${miniClass}">
-        <div class="mini-nav">
-          <span>${escapeHtml(item.brand)}</span>
-          <div class="mini-nav__links">
-            ${item.navLinks.map((l) => `<span>${escapeHtml(l)}</span>`).join("")}
-          </div>
-        </div>
-        ${bodyMarkup}
-      </div>
-    </div>
-  `;
-}
+  if (!openBtn || !hiddenInput || !labelEl || !modal || !listEl || typeof FORMAT_OPTIONS === "undefined") return;
 
-/* ---------- Portfolio Grid & Case Drawer ---------- */
-function initWorks() {
-  const grid = document.getElementById("worksGrid");
-  const pills = document.querySelectorAll(".filter-pill");
-  const drawer = document.getElementById("caseDrawer");
-  const drawerMeta = document.getElementById("drawerMeta");
-  const drawerBody = document.getElementById("drawerBody");
-
-  if (!grid || typeof PORTFOLIO_CASES === "undefined") return;
-
-  let activeFilter = "all";
-
-  const renderGrid = () => {
-    const items =
-      activeFilter === "all"
-        ? PORTFOLIO_CASES
-        : PORTFOLIO_CASES.filter((c) => c.category === activeFilter);
-
-    grid.innerHTML = items
-      .map(
-        (item) => `
-      <article class="work-card" data-case-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="Подробнее о проекте ${escapeHtml(item.title)}">
-        ${renderMiniShot(item)}
-        <div class="work-meta">
-          <div class="work-meta__row">
-            <h3 class="work-meta__title">${escapeHtml(item.title)}</h3>
-            <span class="work-meta__price">${escapeHtml(item.budget)} · ${escapeHtml(item.duration)}</span>
-          </div>
-          <p class="work-meta__desc">${escapeHtml(item.shortDesc)}</p>
-        </div>
-      </article>
-    `
-      )
-      .join("");
+  const renderOptions = (selectedValue) => {
+    listEl.innerHTML = FORMAT_OPTIONS.map((opt) => {
+      const isSelected = opt.value === selectedValue;
+      return `
+        <button
+          type="button"
+          class="format-option ${isSelected ? "is-selected" : ""}"
+          data-format-value="${escapeHtml(opt.value)}"
+          aria-pressed="${isSelected ? "true" : "false"}"
+        >
+          <span class="format-option__main">
+            <strong>${escapeHtml(opt.title)}</strong>
+            <span>${escapeHtml(opt.desc)}</span>
+          </span>
+          <span class="format-option__right">
+            <span class="format-option__meta">${escapeHtml(opt.meta)}</span>
+            <span class="format-option__check">Выбрано ✓</span>
+          </span>
+        </button>
+      `;
+    }).join("");
   };
 
-  const openDrawer = (caseId) => {
-    const item = PORTFOLIO_CASES.find((c) => c.id === caseId);
-    if (!item || !drawer || !drawerBody || !drawerMeta) return;
+  const setValue = (value) => {
+    const matched = FORMAT_OPTIONS.find((opt) => opt.value === value) || FORMAT_OPTIONS[0];
+    hiddenInput.value = matched.value;
+    labelEl.textContent = matched.value;
+    renderOptions(matched.value);
+  };
 
-    drawerMeta.textContent = item.categoryLabel;
-    drawerBody.innerHTML = `
-      <h3 class="drawer__title" id="drawerTitle">${escapeHtml(item.title)}</h3>
+  syncFormatSelection = setValue;
 
-      <div class="drawer__specs">
-        <div><span>Бюджет</span><strong>${escapeHtml(item.budget)}</strong></div>
-        <div><span>Срок</span><strong>${escapeHtml(item.duration)}</strong></div>
-        <div><span>Формат</span><strong>${escapeHtml(item.categoryLabel)}</strong></div>
-      </div>
-
-      <div class="drawer__block">
-        <h4>Задача</h4>
-        <p>${escapeHtml(item.task)}</p>
-      </div>
-      <div class="drawer__block">
-        <h4>Что сделали</h4>
-        <p>${escapeHtml(item.solution)}</p>
-      </div>
-      <div class="drawer__block">
-        <h4>Результат</h4>
-        <p>${escapeHtml(item.result)}</p>
-      </div>
-
-      <div class="drawer__stack">
-        ${item.stack.map((tech) => `<span class="drawer__chip">${escapeHtml(tech)}</span>`).join("")}
-      </div>
-
-      <a href="#contact" class="btn btn--dark btn--lg btn--full" id="drawerOrderBtn">Хочу похожий проект</a>
-    `;
-
-    drawer.removeAttribute("hidden");
+  const openModal = () => {
+    renderOptions(hiddenInput.value);
+    modal.removeAttribute("hidden");
+    openBtn.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
-
-    const orderBtn = document.getElementById("drawerOrderBtn");
-    if (orderBtn) {
-      orderBtn.addEventListener("click", () => {
-        closeDrawer();
-        const detailsEl = document.getElementById("projectDetails");
-        if (detailsEl) {
-          detailsEl.value = `Интересует похожий проект: «${item.title}» (${item.categoryLabel}, бюджет ~${item.budget}).`;
-          detailsEl.focus();
-        }
-      });
-    }
   };
 
-  const closeDrawer = () => {
-    if (!drawer) return;
-    drawer.setAttribute("hidden", "");
+  const closeModal = () => {
+    modal.setAttribute("hidden", "");
+    openBtn.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   };
 
-  pills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      activeFilter = pill.dataset.filter || "all";
-      pills.forEach((p) => {
-        const active = p === pill;
-        p.classList.toggle("is-active", active);
-        p.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      renderGrid();
-    });
+  openBtn.addEventListener("click", openModal);
+
+  listEl.addEventListener("click", (e) => {
+    const optionBtn = e.target.closest("[data-format-value]");
+    if (!optionBtn) return;
+    setValue(optionBtn.dataset.formatValue);
+    closeModal();
+    openBtn.focus();
   });
 
-  grid.addEventListener("click", (e) => {
-    const card = e.target.closest("[data-case-id]");
-    if (card) openDrawer(card.dataset.caseId);
-  });
-
-  grid.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      const card = e.target.closest("[data-case-id]");
-      if (card) {
-        e.preventDefault();
-        openDrawer(card.dataset.caseId);
-      }
+  modal.addEventListener("click", (e) => {
+    if (e.target.hasAttribute("data-close-format-modal")) {
+      closeModal();
     }
   });
 
-  if (drawer) {
-    drawer.addEventListener("click", (e) => {
-      if (e.target.hasAttribute("data-close-drawer")) closeDrawer();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !drawer.hasAttribute("hidden")) closeDrawer();
-    });
-  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hasAttribute("hidden")) {
+      closeModal();
+      openBtn.focus();
+    }
+  });
 
-  renderGrid();
+  setValue(hiddenInput.value);
 }
 
-/* ---------- Calculator ---------- */
-function initEstimate() {
-  const tierRadios = document.querySelectorAll('input[name="estTier"]');
-  const urgentToggle = document.getElementById("urgentToggle");
-  const urgentHint = document.getElementById("urgentHint");
-  const totalEl = document.getElementById("estTotal");
-  const daysEl = document.getElementById("estDays");
-  const breakdownEl = document.getElementById("estBreakdown");
-  const transferBtn = document.getElementById("transferEstimate");
-  const pickTierBtns = document.querySelectorAll(".pick-tier");
+/* ---------- Unified Pricing & Speed Toggle ---------- */
+function initPricing() {
+  const speedToggle = document.getElementById("speedToggle");
+  const speedButtons = speedToggle ? speedToggle.querySelectorAll("[data-speed]") : [];
+  const tierCards = document.querySelectorAll("[data-tier-card]");
+  const pickButtons = document.querySelectorAll(".pick-tier");
 
-  if (!totalEl || !daysEl || !breakdownEl || typeof TIER_CONFIG === "undefined") return;
+  if (typeof TIER_CONFIG === "undefined" || !tierCards.length) return;
 
-  let currentNote = "";
-  let currentSelectValue = TIER_CONFIG.visitka.selectOption;
+  let isUrgent = false;
+  let selectedTier = "visitka";
 
-  const recalc = () => {
-    const checked = document.querySelector('input[name="estTier"]:checked');
-    const tier = TIER_CONFIG[checked ? checked.value : "visitka"] || TIER_CONFIG.visitka;
+  const applyTierToForm = (tierKey) => {
+    const tier = TIER_CONFIG[tierKey];
+    if (!tier) return;
 
-    let price = tier.basePrice;
-    let daysLabel = tier.daysRange;
-    const lines = [{ label: tier.label, price: tier.basePrice }];
-    const extras = [];
+    const finalPrice = isUrgent ? tier.basePrice + tier.urgentPrice : tier.basePrice;
+    const finalTime = isUrgent ? tier.urgentDaysRange : tier.daysRange;
+    const speedLabel = isUrgent ? "срочный запуск в приоритете" : "стандартные сроки";
 
-    if (urgentHint) {
-      urgentHint.textContent = `+${formatRub(tier.urgentPrice)} (+30%) · быстрее`;
+    if (typeof syncFormatSelection === "function") {
+      syncFormatSelection(tier.selectOption);
     }
 
-    if (urgentToggle && urgentToggle.checked) {
-      price += tier.urgentPrice;
-      daysLabel = tier.urgentDaysRange;
-      lines.push({ label: "Срочный запуск в приоритете", price: tier.urgentPrice });
-      extras.push("срочный запуск в приоритете");
+    const detailsEl = document.getElementById("projectDetails");
+    if (detailsEl) {
+      detailsEl.value = `Выбран формат: ${tier.label} (от ${formatRub(finalPrice)}, ${speedLabel}, ${finalTime}).`;
     }
-
-    totalEl.textContent = formatRub(price);
-    daysEl.textContent = daysLabel;
-
-    breakdownEl.innerHTML = lines
-      .map(
-        (row) => `
-      <div class="summary-row">
-        <span>${escapeHtml(row.label)}</span>
-        <strong>${formatRub(row.price)}</strong>
-      </div>
-    `
-      )
-      .join("");
-
-    currentSelectValue = tier.selectOption;
-    currentNote =
-      `Расчёт: ${tier.label}, ориентир ${formatRub(price)} (${daysLabel}).` +
-      (extras.length ? ` Дополнительно: ${extras.join(", ")}.` : "");
   };
 
-  tierRadios.forEach((r) => r.addEventListener("change", recalc));
-  if (urgentToggle) urgentToggle.addEventListener("change", recalc);
+  const setSelectedTier = (tierKey) => {
+    if (!TIER_CONFIG[tierKey]) return;
+    selectedTier = tierKey;
 
-  pickTierBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.tier;
-      const radio = document.querySelector(`input[name="estTier"][value="${target}"]`);
-      if (radio) {
-        radio.checked = true;
-        recalc();
+    tierCards.forEach((card) => {
+      const active = card.dataset.tierCard === tierKey;
+      card.classList.toggle("is-selected", active);
+
+      const btn = card.querySelector(".pick-tier");
+      if (btn) {
+        btn.classList.toggle("btn--dark", active);
+        btn.classList.toggle("btn--outline", !active);
       }
-      document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    applyTierToForm(tierKey);
+  };
+
+  const renderPrices = () => {
+    tierCards.forEach((card) => {
+      const tierKey = card.dataset.tierCard;
+      const tier = TIER_CONFIG[tierKey];
+      if (!tier) return;
+
+      const priceEl = card.querySelector("[data-tier-price]");
+      const timeEl = card.querySelector("[data-tier-time]");
+      const finalPrice = isUrgent ? tier.basePrice + tier.urgentPrice : tier.basePrice;
+      const finalTime = isUrgent ? tier.urgentDaysRange : tier.daysRange;
+
+      if (priceEl) priceEl.textContent = `от ${formatRub(finalPrice)}`;
+      if (timeEl) timeEl.textContent = finalTime;
+    });
+  };
+
+  speedButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      isUrgent = btn.dataset.speed === "urgent";
+      speedButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      renderPrices();
+      applyTierToForm(selectedTier);
     });
   });
 
-  if (transferBtn) {
-    transferBtn.addEventListener("click", () => {
-      const selectEl = document.getElementById("projectType");
-      const detailsEl = document.getElementById("projectDetails");
-      const contactEl = document.getElementById("contact");
+  tierCards.forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".pick-tier")) return;
+      setSelectedTier(card.dataset.tierCard);
+    });
+  });
 
-      if (selectEl) selectEl.value = currentSelectValue;
-      if (detailsEl) detailsEl.value = currentNote;
+  pickButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setSelectedTier(btn.dataset.tier);
+      const contactEl = document.getElementById("contact");
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => document.getElementById("clientName")?.focus(), 420);
+      }
+    });
+  });
+
+  const adviceBtn = document.getElementById("needAdviceBtn");
+  if (adviceBtn) {
+    adviceBtn.addEventListener("click", () => {
+      if (typeof syncFormatSelection === "function") {
+        syncFormatSelection("Нужна консультация");
+      }
+      const detailsEl = document.getElementById("projectDetails");
+      if (detailsEl && !detailsEl.value.trim()) {
+        detailsEl.value = "Нужна помощь с выбором формата сайта под нашу задачу.";
+      }
+      const contactEl = document.getElementById("contact");
       if (contactEl) {
         contactEl.scrollIntoView({ behavior: "smooth" });
         setTimeout(() => document.getElementById("clientName")?.focus(), 420);
@@ -334,7 +247,8 @@ function initEstimate() {
     });
   }
 
-  recalc();
+  renderPrices();
+  setSelectedTier(selectedTier);
 }
 
 /* ---------- FAQ ---------- */
@@ -362,19 +276,20 @@ function initFaq() {
 /* ---------- Privacy Policy Drawer ---------- */
 function initPrivacyDrawer() {
   const openBtn = document.getElementById("openPrivacyBtn");
-  const drawer = document.getElementById("caseDrawer");
+  const extraOpenBtns = document.querySelectorAll("[data-open-privacy]");
+  const drawer = document.getElementById("privacyDrawer");
   const drawerMeta = document.getElementById("drawerMeta");
   const drawerBody = document.getElementById("drawerBody");
-  if (!openBtn || !drawer || !drawerMeta || !drawerBody) return;
+  if (!drawer || !drawerMeta || !drawerBody) return;
 
-  openBtn.addEventListener("click", (e) => {
+  const openDrawer = (e) => {
     e.preventDefault();
     drawerMeta.textContent = "Документ";
     drawerBody.innerHTML = `
       <h3 class="drawer__title" id="drawerTitle">Политика конфиденциальности</h3>
       <div class="drawer__block">
         <h4>1. Какие данные собираются</h4>
-        <p>Имя, указанный способ связи (телефон, мессенджер или электронная почта), выбранный формат сайта и описание задачи, которые вы добровольно отправляете через форму на сайте.</p>
+        <p>Имя, указанный способ связи (телефон или электронная почта), выбранный формат сайта и описание задачи, которые вы добровольно отправляете через форму на сайте.</p>
       </div>
       <div class="drawer__block">
         <h4>2. Цель обработки</h4>
@@ -387,6 +302,22 @@ function initPrivacyDrawer() {
     `;
     drawer.removeAttribute("hidden");
     document.body.style.overflow = "hidden";
+  };
+
+  const closeDrawer = () => {
+    drawer.setAttribute("hidden", "");
+    document.body.style.overflow = "";
+  };
+
+  if (openBtn) openBtn.addEventListener("click", openDrawer);
+  extraOpenBtns.forEach((btn) => btn.addEventListener("click", openDrawer));
+
+  drawer.addEventListener("click", (e) => {
+    if (e.target.hasAttribute("data-close-drawer")) closeDrawer();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !drawer.hasAttribute("hidden")) closeDrawer();
   });
 }
 
@@ -409,7 +340,7 @@ function initBriefForm() {
     statusEl.className = "form-status";
 
     if (name.length < 2 || contact.length < 3) {
-      statusEl.textContent = "Укажите имя и удобный контакт для связи (телефон, мессенджер или почту).";
+      statusEl.textContent = "Укажите имя и телефон или почту для связи.";
       statusEl.classList.add("form-status--err");
       return;
     }
@@ -430,6 +361,9 @@ function initBriefForm() {
       statusEl.textContent = `Спасибо, ${name}. Заявка принята — свяжемся с вами по контакту ${contact}.`;
       statusEl.classList.add("form-status--ok");
       form.reset();
+      if (typeof syncFormatSelection === "function" && typeof FORMAT_OPTIONS !== "undefined") {
+        syncFormatSelection(FORMAT_OPTIONS[0].value);
+      }
     } catch {
       statusEl.textContent = "Не удалось отправить заявку. Попробуйте связаться с нами через контакты слева.";
       statusEl.classList.add("form-status--err");
